@@ -1,8 +1,4 @@
-/* 
---mono: 'DM Mono', monospace;
-  --serif: 'DM Serif Display', serif;
-  --sans: 'DM Sans', sans-serif;
-  */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap');
 
 :root {
   --background: #E0E0E0;
@@ -18,64 +14,53 @@
 /* smooth scroll */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 50px;
+  scroll-padding-top: 60px;
+  box-sizing: border-box;
 }
 
-/*body*/
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* body */
 body {
   background-color: white;
   font-family: var(--front-sans);
   color: var(--text);
   overflow-x: hidden;
-
-  padding-top: 100px;
-  padding-left: 400px;
-  padding-right: 400px;
-  padding-bottom: 100px;
-
-  zoom: 0.9;
+  margin: 0 auto;
+  max-width: 860px;
+  padding: 100px 2rem 100px 2rem;
 }
 
-.blog-button::after {
-  content: "My Journey";
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-
-  font-size: small;
-  top: 60px;
-  right: 40px;
-}
-
-.blog-button:hover::after {
-  opacity: 1;
-}
-
+/* ── NAV ── */
 nav {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 9999;
-  margin: 0 auto;
-
   background-color: var(--background-nav);
-
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 0.6rem 0;
 }
 
 .nav-logo {
   font-size: 1rem;
   color: var(--text-nav);
   padding-left: 10%;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   gap: 2.5rem;
   padding-right: 5%;
+  padding-left: 0;
+  margin: 0;
+  list-style: none;   /* remove bullets */
 }
 
 .nav-links a {
@@ -86,33 +71,55 @@ nav {
 }
 
 .nav-links a:hover {
-  color: var(--text);
+  color: #aaa;
+}
+
+/* Blog tooltip */
+.blog-button {
+  position: relative;
+}
+
+.blog-button::after {
+  content: "My Journey";
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  font-size: small;
+  top: 1.6rem;
+  right: 0;
+  white-space: nowrap;
+  color: var(--text-nav);
+}
+
+.blog-button:hover::after {
+  opacity: 1;
+}
+
+/* ── HERO ── */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .profile-pic {
-  width: 200px;
+  width: 180px;
   height: auto;
   clip-path: inset(0 0 10% 0 round 5%);
   border-radius: 5%;
-}
-
-.hero {
-  display: flex;
-  padding-top: 0px;
-  padding-bottom: 0px;
+  flex-shrink: 0;
 }
 
 .hero-text {
-  padding-left: 10px;
   font-size: 150%;
   animation-name: fadeInUp;
   animation-duration: 1s;
 }
-.hero-description {
-  padding-left: 10px;
-  font-size: 20px;
-  animation-name: fadeInUp;
-  animation-duration: 1s;
+
+.hero-name {
+  margin-bottom: 0.4rem;
 }
 
 @keyframes fadeInUp {
@@ -120,13 +127,16 @@ nav {
     opacity: 0;
     transform: translateY(10px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
+/* ── SECTIONS ── */
+section {
+  padding: 10px 0;
+}
 
 #Experience {
   padding: 15px 0;
@@ -137,72 +147,189 @@ nav {
   position: relative;
 }
 
-
-
-
-/* Experience */
+/* ── ITEM GRID (Education & Experience rows) ── */
 .item {
   display: grid;
   grid-template-columns: 3fr 1fr;
-  gap: 1rem 0;
-  padding: 2rem 0;
+  gap: 0.5rem 0;
+  padding: 1.5rem 0;
   align-items: start;
 }
 
 .info {
   display: flex;
-  align-items: center;
-  margin-top: 0px;
-  margin-bottom: 0px;
-
+  align-items: flex-start;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .displaying {
-  align-items: center;
-  gap: 10px;
-  padding-left: 10px;
+  padding-left: 12px;
 }
 
 .displaying .hover-note {
-
   max-height: 0;
   opacity: 0;
   overflow: hidden;
   transform: translateY(-6px);
-  margin-top: 0px;
-  transition: 
+  margin-top: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+  transition:
     max-height 0.3s ease-out,
     opacity 0.3s ease-out,
     transform 0.3s ease-out;
 }
 
-.info:hover .hover-note
-{
+.info:hover .hover-note {
   max-height: 120px;
   opacity: 1;
   transform: translateY(0);
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .bigtext {
-  margin-bottom: 4px;
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .smalltext {
-  margin-top: 2px;
+  margin: 2px 0 0 0;
+  font-size: 0.875rem;
 }
 
 .meta {
   text-align: right;
-  margin-top: 18px;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.exp-date {
+  font-family: var(--front-mono);
+  font-size: 0.8rem;
+}
+
+.exp-location {
+  font-size: 0.8rem;
+  opacity: 0.7;
 }
 
 .mini-logo {
-  width: 50px;
-  height: 50px;
+  width: 46px;
+  height: 46px;
   border-radius: 5px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+/* ── CONTACT ── */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
 }
 
 .contact-link {
   color: var(--text);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.contact-link:hover {
+  opacity: 0.65;
+}
+
+/* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  body {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .nav-logo {
+    padding-left: 1.5rem;
+  }
+
+  .nav-links {
+    padding-right: 1.5rem;
+    gap: 1.75rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  body {
+    padding-top: 90px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 3rem;
+  }
+
+  /* Nav wraps into 2 lines on small screens */
+  nav {
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+    gap: 0.25rem;
+  }
+
+  .nav-logo {
+    padding-left: 0;
+    font-size: 0.95rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+    padding-right: 0;
+    flex-wrap: wrap;
+    padding-top: 0.1rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+  }
+
+  .blog-button::after {
+    display: none;
+  }
+
+  /* Hero stacks vertically */
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .profile-pic {
+    width: 120px;
+  }
+
+  .hero-text {
+    font-size: 1.2rem;
+  }
+
+  /* Item grid collapses to single column */
+  .item {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+    padding: 1.25rem 0;
+  }
+
+  .meta {
+    text-align: left;
+    margin-top: 2px;
+    padding-left: 58px; /* align under .displaying (logo 46px + gap 12px) */
+  }
+
+  .mini-logo {
+    width: 38px;
+    height: 38px;
+  }
 }
